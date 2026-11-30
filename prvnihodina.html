@@ -1,1 +1,179 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8e8ed">
+  <title>ことわざ — Little Japanese Wisdom</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Serif+JP:wght@400;500;600;700&display=swap');
+    :root {
+      --ink: #49353d; --muted: #8d737c; --rose: #bd788d;
+      --rose-dark: #95566d; --blush: #f7e5eb; --paper: #fffaf9;
+      --line: #efdce2; --sage: #dce8df; --gold: #ead9b5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; color: var(--ink); background:
+        radial-gradient(circle at 8% 12%, #f6e2e9 0 2px, transparent 3px),
+        radial-gradient(circle at 91% 24%, #eed8df 0 2px, transparent 3px),
+        linear-gradient(135deg, #fffaf9, #fbf0f2 55%, #f8f2ed);
+      font-family: 'DM Sans', sans-serif; min-height: 100vh;
+    }
+    .wrap { width: min(1080px, calc(100% - 36px)); margin: auto; }
+    header { text-align: center; padding: 66px 18px 34px; position: relative; }
+    .eyebrow { color: var(--rose-dark); letter-spacing: .22em; text-transform: uppercase; font-size: .72rem; font-weight: 700; }
+    h1 { font-family: 'Noto Serif JP', serif; font-weight: 500; font-size: clamp(2.6rem, 7vw, 4.8rem); margin: 12px 0 4px; letter-spacing: .08em; }
+    .subtitle { color: var(--muted); font-size: 1rem; letter-spacing: .04em; }
+    .ornament { color: var(--rose); font-size: 1.15rem; margin-top: 20px; letter-spacing: .55em; }
+    .intro { max-width: 650px; margin: 0 auto 30px; text-align: center; color: #806b73; line-height: 1.8; font-size: .95rem; }
+    .toolbar { display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; margin: 28px 0 22px; }
+    .search { flex: 1 1 230px; position: relative; }
+    .search input { width: 100%; border: 1px solid var(--line); background: rgba(255,255,255,.78); border-radius: 999px; padding: 13px 18px 13px 43px; color: var(--ink); font: inherit; outline: none; }
+    .search input:focus { border-color: var(--rose); box-shadow: 0 0 0 3px #bd788d20; }
+    .search span { position: absolute; left: 16px; top: 11px; color: var(--rose); }
+    .filters { display: flex; gap: 7px; flex-wrap: wrap; }
+    .filter { border: 1px solid var(--line); color: var(--rose-dark); background: #fff9fa; padding: 10px 15px; border-radius: 999px; cursor: pointer; font: 600 .8rem 'DM Sans', sans-serif; transition: .2s; }
+    .filter:hover, .filter.active { color: white; background: var(--rose); border-color: var(--rose); }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 17px; padding-bottom: 58px; }
+    .card { position: relative; overflow: hidden; background: rgba(255,255,255,.82); border: 1px solid var(--line); border-radius: 19px; padding: 23px 24px 20px; box-shadow: 0 8px 24px #754b5910; transition: transform .2s, box-shadow .2s; }
+    .card:hover { transform: translateY(-3px); box-shadow: 0 13px 28px #754b5918; }
+    .card:before { content: ''; position: absolute; width: 90px; height: 90px; border-radius: 50%; background: var(--blush); right: -37px; top: -40px; opacity: .65; }
+    .tag { position: relative; display: inline-block; font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; color: var(--rose-dark); background: #f8eaf0; border-radius: 99px; padding: 6px 10px; font-weight: 700; }
+    .jp { position: relative; font-family: 'Noto Serif JP', serif; font-size: clamp(1.45rem, 3vw, 1.9rem); line-height: 1.5; margin: 15px 0 2px; color: #563b46; }
+    .reading { color: #a1838d; font-size: .82rem; letter-spacing: .04em; }
+    .translation { margin: 13px 0 5px; font-weight: 700; color: var(--rose-dark); font-size: .97rem; }
+    .meaning { color: #79666e; line-height: 1.7; font-size: .88rem; margin: 8px 0 0; }
+    .example { border-top: 1px solid #f1e4e8; margin-top: 16px; padding-top: 12px; color: #947e86; font-size: .8rem; line-height: 1.6; }
+    .example b { color: #76545f; font-weight: 700; }
+    .empty { display: none; text-align: center; color: var(--muted); padding: 45px 10px; grid-column: 1 / -1; }
+    footer { text-align: center; padding: 0 15px 34px; color: #a58d95; font-size: .78rem; letter-spacing: .04em; }
+    .footer-mark { color: var(--rose); font-size: 1.2rem; margin-bottom: 8px; }
+    @media (max-width: 680px) { header { padding-top: 48px; } .grid { grid-template-columns: 1fr; } .toolbar { align-items: stretch; } .filters { justify-content: center; } }
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <div class="eyebrow">A little collection of Japanese wisdom</div>
+    <h1>ことわざ</h1>
+    <div class="subtitle">Kotowaza · Japanese proverbs</div>
+    <div class="ornament">✿　❀　✿</div>
+  </header>
+
+  <main class="wrap">
+    <p class="intro">A small garden of words, lessons, and everyday wisdom. Explore each proverb in Japanese, discover its English translation, and see what it can teach us.</p>
+
+    <section class="toolbar" aria-label="Search and filter proverbs">
+      <label class="search"><span>⌕</span><input id="search" type="search" placeholder="Search a proverb or its meaning…" aria-label="Search proverbs"></label>
+      <div class="filters">
+        <button class="filter active" data-filter="all">All</button>
+        <button class="filter" data-filter="life">Life</button>
+        <button class="filter" data-filter="effort">Effort</button>
+        <button class="filter" data-filter="patience">Patience</button>
+        <button class="filter" data-filter="wisdom">Wisdom</button>
+      </div>
+    </section>
+
+    <section class="grid" id="proverbs">
+      <article class="card" data-category="life wisdom" data-search="猿も木から落ちる saru mo ki kara ochiru even monkeys fall from trees everyone makes mistakes">
+        <span class="tag">Life · Humility</span>
+        <h2 class="jp">猿も木から落ちる</h2><div class="reading">さるもきからおちる · Saru mo ki kara ochiru</div>
+        <p class="translation">“Even monkeys fall from trees.”</p>
+        <p class="meaning">Even experts make mistakes sometimes. Nobody is perfect, and making an error does not mean you lack skill.</p>
+        <div class="example"><b>The lesson:</b> Be kind to yourself when something doesn't go as planned.</div>
+      </article>
+
+      <article class="card" data-category="effort life" data-search="七転び八起き nanakorobi yaoki fall seven times get up eight resilience perseverance">
+        <span class="tag">Effort · Resilience</span>
+        <h2 class="jp">七転び八起き</h2><div class="reading">ななころびやおき · Nanakorobi yaoki</div>
+        <p class="translation">“Fall seven times, get up eight.”</p>
+        <p class="meaning">Keep going even when you face setbacks. What matters is finding the courage to try again.</p>
+        <div class="example"><b>The lesson:</b> A setback can be part of the journey, not the end of it.</div>
+      </article>
+
+      <article class="card" data-category="patience wisdom" data-search="石の上にも三年 ishi no ue ni mo sannen three years on a stone patience perseverance">
+        <span class="tag">Patience · Persistence</span>
+        <h2 class="jp">石の上にも三年</h2><div class="reading">いしのうえにもさんねん · Ishi no ue ni mo sannen</div>
+        <p class="translation">“Three years on a stone.”</p>
+        <p class="meaning">Even a cold stone may become warm if you sit on it long enough. Patience and steady effort can bring results over time.</p>
+        <div class="example"><b>The lesson:</b> Give yourself time to learn and grow.</div>
+      </article>
+
+      <article class="card" data-category="wisdom life" data-search="井の中の蛙大海を知らず i no naka no kawazu taikai wo shirazu frog well ocean narrow perspective">
+        <span class="tag">Wisdom · Perspective</span>
+        <h2 class="jp">井の中の蛙大海を知らず</h2><div class="reading">いのなかのかわずたいかいをしらず · I no naka no kawazu taikai o shirazu</div>
+        <p class="translation">“A frog in a well knows nothing of the great ocean.”</p>
+        <p class="meaning">A person with limited experience may not realise how vast the world is. It encourages curiosity and openness to other perspectives.</p>
+        <div class="example"><b>The lesson:</b> Stay curious; there is always more to discover.</div>
+      </article>
+
+      <article class="card" data-category="life wisdom" data-search="花より団子 hana yori dango dumplings over flowers substance practicality">
+        <span class="tag">Life · Practicality</span>
+        <h2 class="jp">花より団子</h2><div class="reading">はなよりだんご · Hana yori dango</div>
+        <p class="translation">“Dumplings over flowers.”</p>
+        <p class="meaning">Practical benefits can matter more than appearances. It is often used playfully for someone who prefers something useful or enjoyable over something merely beautiful.</p>
+        <div class="example"><b>The lesson:</b> Look beyond appearances and consider what truly matters.</div>
+      </article>
+
+      <article class="card" data-category="effort wisdom" data-search="塵も積もれば山となる chiri mo tsumoreba yama to naru dust piled up mountain small things add up">
+        <span class="tag">Effort · Small steps</span>
+        <h2 class="jp">塵も積もれば山となる</h2><div class="reading">ちりもつもればやまとなる · Chiri mo tsumoreba yama to naru</div>
+        <p class="translation">“Even dust, when piled up, becomes a mountain.”</p>
+        <p class="meaning">Small things accumulate into something significant. Consistent little efforts can eventually lead to impressive results.</p>
+        <div class="example"><b>The lesson:</b> Never underestimate the power of small steps.</div>
+      </article>
+
+      <article class="card" data-category="patience life" data-search="急がば回れ isogaba maware if you are in a hurry take the roundabout route slow down">
+        <span class="tag">Patience · Good judgement</span>
+        <h2 class="jp">急がば回れ</h2><div class="reading">いそがばまわれ · Isogaba maware</div>
+        <p class="translation">“If you are in a hurry, take the roundabout route.”</p>
+        <p class="meaning">Taking a safer or more reliable path may be quicker in the long run than rushing and making mistakes.</p>
+        <div class="example"><b>The lesson:</b> Slow down when care and thoughtfulness matter.</div>
+      </article>
+
+      <article class="card" data-category="wisdom life" data-search="案ずるより産むが易し anzuru yori umu ga yasushi giving birth is easier than worrying anticipation">
+        <span class="tag">Wisdom · Courage</span>
+        <h2 class="jp">案ずるより産むが易し</h2><div class="reading">あんずるよりうむがやすし · Anzuru yori umu ga yasushi</div>
+        <p class="translation">“Giving birth is easier than worrying about it.”</p>
+        <p class="meaning">Things often seem more difficult or frightening before we try them. Taking the first step can be easier than endless worrying.</p>
+        <div class="example"><b>The lesson:</b> Sometimes starting is the hardest part.</div>
+      </article>
+
+      <div class="empty" id="empty">No proverbs found. Try another word ✿</div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <div class="footer-mark">❀</div>
+    Made with a little curiosity · 日本語のことわざ
+  </footer>
+
+  <script>
+    const search = document.getElementById('search');
+    const cards = [...document.querySelectorAll('.card')];
+    const buttons = [...document.querySelectorAll('.filter')];
+    const empty = document.getElementById('empty');
+    let active = 'all';
+
+    function update() {
+      const term = search.value.trim().toLocaleLowerCase();
+      let visible = 0;
+      cards.forEach(card => {
+        const matchesCategory = active === 'all' || card.dataset.category.split(' ').includes(active);
+        const matchesText = (card.innerText + ' ' + card.dataset.search).toLocaleLowerCase().includes(term);
+        const show = matchesCategory && matchesText;
+        card.style.display = show ? '' : 'none';
+        if (show) visible++;
+      });
+      empty.style.display = visible ? 'none' : 'block';
+    }
+    search.addEventListener('input', update);
+    buttons.forEach(button => button.addEventListener('click', () => {
+      active = button.dataset.filter;
+      buttons.forEach(item => item.classList.toggle('active', item === button));
+      update();
+    }));
+  </script>
+</body>
+</html>
